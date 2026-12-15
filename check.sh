@@ -33,6 +33,7 @@ diff <(tail -n +2 app/backend/db/schema.sql) \
        sed '1d;$d;s/^            //')
 
 echo "== workflows"
-docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12
+docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12 \
+  .github/workflows/*.yaml labs/*/finished/.github/workflows/*.yaml
 
 echo "All checks passed."

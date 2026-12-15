@@ -36,10 +36,11 @@ Replace the AWS account ID `123456789012` with your own wherever you see it.
 | [09](labs/09-create-eks-cluster) | Create the EKS cluster | Tested on EKS 1.36 |
 | [10](labs/10-push-images-to-ecr) | Push the images to Amazon ECR | Tested on EKS 1.36 |
 | [11](labs/11-deploy-on-eks) | Deploy the app, update it, roll it back | Tested on EKS 1.36 |
-| [18](labs/18-first-helm-chart) | Write your first Helm chart | Tested on a local cluster |
-| [19](labs/19-dev-and-prod-values) | One chart, two environments | Tested on a local cluster |
-| [20](labs/20-package-and-deploy) | The full app: database, migration and smoke test | Tested on a local cluster |
-| 32, 33 | CI and CD with GitHub Actions | Coming |
+| [18](labs/18-first-helm-chart) | Write your first Helm chart | Tested on EKS 1.36 |
+| [19](labs/19-dev-and-prod-values) | One chart, two environments | Tested on EKS 1.36 |
+| [20](labs/20-package-and-deploy) | The full app: database, migration and smoke test | Tested on EKS 1.36 |
+| [32](labs/32-ci-pipeline) | CI: lint, test, build and push with GitHub Actions | Tested on GitHub and EKS 1.36 |
+| [33](labs/33-cd-pipeline) | CD: deploy to EKS after an approval | Tested on GitHub and EKS 1.36 |
 | 38, 39 | AWS Secrets Manager and secret scanning | Coming |
 | 48, 49 | GitOps with Argo CD | Coming |
 | 61 to 64 | Metrics, dashboards, logs and traces | Coming |
