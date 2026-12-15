@@ -43,7 +43,8 @@ Replace the AWS account ID `123456789012` with your own wherever you see it.
 | [33](labs/33-cd-pipeline) | CD: deploy to EKS after an approval | Tested on GitHub and EKS 1.36 |
 | [38](labs/38-aws-secrets-manager) | The database password in AWS Secrets Manager | Tested on EKS 1.36 |
 | [39](labs/39-secret-scanning) | Keep secrets out of Git | Tested on GitHub |
-| 48, 49 | GitOps with Argo CD | Coming |
+| [48](labs/48-install-argocd) | Argo CD deploys the app | Tested on EKS 1.36 |
+| [49](labs/49-app-of-apps) | App of apps: one parent for everything | Tested on EKS 1.36 |
 | 61 to 64 | Metrics, dashboards, logs and traces | Coming |
 | 75 to 77 | Image scanning, policies and signing | Coming |
 

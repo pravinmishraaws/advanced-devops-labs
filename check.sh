@@ -27,6 +27,12 @@ for lab in labs/*/finished; do
   done
 done
 
+for apps in labs/*/finished/argocd/apps; do
+  echo "== $apps"
+  helm lint --strict --quiet "$apps"
+  helm template apps "$apps" | validate
+done
+
 echo "== Lab 20 migration matches app/backend/db/schema.sql"
 diff <(tail -n +2 app/backend/db/schema.sql) \
      <(sed -n "/<<'SQL'/,/^            SQL\$/p" labs/20-package-and-deploy/finished/helm/book-review/templates/hooks/pre-upgrade-migration.yaml |
