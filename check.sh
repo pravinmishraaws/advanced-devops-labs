@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Checks every finished lab file. Run it before you open a pull request: ./check.sh
+# Needs Docker and Helm 4.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+validate() {
+  docker run --rm -i ghcr.io/yannh/kubeconform:v0.8.0 -strict -summary \
+    -schema-location default \
+    -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' -
+}
+
+for lab in labs/*/finished; do
+  if [ -d "$lab/k8s" ]; then
+    echo "== $lab/k8s"
+    find "$lab/k8s" -name '*.yaml' -print0 | sort -z | xargs -0 -I{} sh -c 'echo "---"; cat "$1"' _ {} | validate
+  fi
+
+  chart="$lab/helm/book-review"
+  [ -d "$chart" ] || continue
+  if [ -f "$chart/Chart.lock" ]; then helm dependency build "$chart" >/dev/null; fi
+  for values in "" "$lab"/helm/values.*.yaml; do
+    [ -z "$values" ] || [ -f "$values" ] || continue
+    echo "== $chart ${values:+with $(basename "$values")}"
+    helm lint --strict --quiet "$chart" ${values:+--values "$values"}
+    helm template book-review "$chart" --namespace book-review ${values:+--values "$values"} | validate
+  done
+done
+
+echo "== Lab 20 migration matches app/backend/db/schema.sql"
+diff <(tail -n +2 app/backend/db/schema.sql) \
+     <(sed -n "/<<'SQL'/,/^            SQL\$/p" labs/20-package-and-deploy/finished/helm/book-review/templates/hooks/pre-upgrade-migration.yaml |
+       sed '1d;$d;s/^            //')
+
+echo "== workflows"
+docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12
+
+echo "All checks passed."

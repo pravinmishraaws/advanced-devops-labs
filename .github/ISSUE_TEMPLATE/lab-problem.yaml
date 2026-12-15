@@ -1,0 +1,14 @@
+name: A lab does not work
+description: Something in a lab fails or does not match the video
+body:
+  - type: input
+    id: lab
+    attributes: { label: Lab and step, placeholder: "Lab 20, step 12" }
+    validations: { required: true }
+  - type: textarea
+    id: error
+    attributes: { label: The command you ran and the full error, description: Remove your AWS account ID and any passwords., render: text }
+    validations: { required: true }
+  - type: textarea
+    id: versions
+    attributes: { label: Your system and tool versions, placeholder: "macOS 26, helm 4.3.3, EKS 1.36" }

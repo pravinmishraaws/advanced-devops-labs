@@ -1,0 +1,49 @@
+# Advanced DevOps: hands-on labs
+
+The code for the labs in the Advanced DevOps course by Pravin Mishra: EKS, Helm, GitHub Actions, secrets, Argo CD, observability and DevSecOps. You take one app, the Book Review App, from your laptop to a secured production setup on AWS.
+
+## Start here
+1. **Install the tools:** [Mac](setup/mac.md), [Windows](setup/windows.md) or [Linux](setup/linux.md).
+2. **Read [what the labs cost](setup/aws-costs.md)** and set a budget alert.
+3. **Fork this repo** and clone your fork. You need your own copy, because from Lab 32 GitHub Actions and Argo CD work from it.
+4. **Run the app** on your laptop, then open http://localhost:3000:
+   ```bash
+   docker compose up --build
+   ```
+   Log in as `john@example.com` with the password `password123`.
+
+## How to use this repo
+Work in the root of your fork and write the files yourself as you watch. Each lab folder has a `finished/` folder that mirrors the root. Compare your work with it, or copy it to catch up:
+
+```bash
+cp -R labs/18-first-helm-chart/finished/. .
+```
+
+Replace the AWS account ID `123456789012` with your own wherever you see it.
+
+| Folder | What is in it |
+|---|---|
+| `app/` | The Book Review App: a Node.js API and a Next.js web UI |
+| `labs/` | One folder per lab: steps in brief and the finished files |
+| `setup/` | Tools and AWS costs |
+| `community/` | Projects shared by students |
+
+**Does something not match the video?** `main` has the current versions. Each recording has a tag such as `recorded-lab-20`, with the exact files from the video.
+
+## Labs
+| Lab | What you do | Status |
+|---|---|---|
+| [09](labs/09-create-eks-cluster) | Create the EKS cluster | Tested on EKS 1.36 |
+| [10](labs/10-push-images-to-ecr) | Push the images to Amazon ECR | Tested on EKS 1.36 |
+| [11](labs/11-deploy-on-eks) | Deploy the app, update it, roll it back | Tested on EKS 1.36 |
+| [18](labs/18-first-helm-chart) | Write your first Helm chart | Tested on a local cluster |
+| [19](labs/19-dev-and-prod-values) | One chart, two environments | Tested on a local cluster |
+| [20](labs/20-package-and-deploy) | The full app: database, migration and smoke test | Tested on a local cluster |
+| 32, 33 | CI and CD with GitHub Actions | Coming |
+| 38, 39 | AWS Secrets Manager and secret scanning | Coming |
+| 48, 49 | GitOps with Argo CD | Coming |
+| 61 to 64 | Metrics, dashboards, logs and traces | Coming |
+| 75 to 77 | Image scanning, policies and signing | Coming |
+
+## Found an outdated version or a bug?
+Please fix it and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) shows you how.
