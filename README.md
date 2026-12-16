@@ -5,7 +5,7 @@ The code for the labs in the Advanced DevOps course by Pravin Mishra: EKS, Helm,
 ## Start here
 1. **Install the tools:** [Mac](setup/mac.md), [Windows](setup/windows.md) or [Linux](setup/linux.md).
 2. **Read [what the labs cost](setup/aws-costs.md)** and set a budget alert.
-3. **Fork this repo** and clone your fork. You need your own copy, because from Lab 32 GitHub Actions and Argo CD work from it.
+3. **Fork this repo** and clone your fork. This is your own copy: you can change it, and send a fix back to the course.
 4. **Run the app** on your laptop, then open http://localhost:3000:
    ```bash
    docker compose up --build
@@ -13,7 +13,12 @@ The code for the labs in the Advanced DevOps course by Pravin Mishra: EKS, Helm,
    Log in as `john@example.com` with the password `password123`.
 
 ## How to use this repo
-Work in the root of your fork and write the files yourself as you watch. Each lab folder has a `finished/` folder that mirrors the root. Compare your work with it, or copy it to catch up:
+Write the files yourself as you watch, in this place:
+
+- **Labs 09 to 20:** the root of your fork
+- **From Lab 32:** your own new repository, `book-review-devops`. [Lab 32](labs/32-ci-pipeline) shows you how to create it. GitHub Actions and Argo CD work from there.
+
+A `finished/` folder has the files as they look at the end of the lab, in the same folders as yours. Compare your work with it, or copy it to catch up:
 
 ```bash
 cp -R labs/18-first-helm-chart/finished/. .
