@@ -1,0 +1,55 @@
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          resources:
+            requests:
+              storage: 20Gi
+    # Read every ServiceMonitor and rule in the cluster, not only the ones from this chart
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+
+grafana:
+  admin:
+    existingSecret: grafana-admin
+
+# One of these pods must run on every node, also on a full one
+prometheus-node-exporter:
+  priorityClassName: system-node-critical
+
+# AWS runs these for you, or they listen only inside the node. Prometheus cannot read them.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+alertmanager:
+  config:
+    global:
+      smtp_smarthost: mailpit.mailpit.svc:1025
+      smtp_from: alertmanager@book-review.example
+      smtp_require_tls: false
+    route:
+      receiver: "null"
+      group_by: [namespace, alertname]
+      group_wait: 10s
+      group_interval: 1m
+      repeat_interval: 12h
+      routes:
+        - receiver: inbox
+          matchers:
+            - namespace = book-review
+            - severity =~ "warning|critical"
+    receivers:
+      - name: "null"
+      - name: inbox
+        email_configs:
+          - to: on-call@book-review.example
+            send_resolved: true

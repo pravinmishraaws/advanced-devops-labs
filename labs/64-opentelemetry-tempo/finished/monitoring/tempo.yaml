@@ -1,0 +1,8 @@
+tempo:
+  retention: 168h                 # 7 days
+
+# A disk is enough for a course. For production, keep the traces in S3.
+persistence:
+  enabled: true
+  storageClassName: gp3
+  size: 10Gi

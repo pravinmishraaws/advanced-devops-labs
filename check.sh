@@ -10,14 +10,31 @@ validate() {
     -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' -
 }
 
+all="$(mktemp -d)/helm"; mkdir "$all"
+trap 'rm -rf "$(dirname "$all")"' EXIT
+
 for lab in labs/*/finished; do
   if [ -d "$lab/k8s" ]; then
     echo "== $lab/k8s"
     find "$lab/k8s" -name '*.yaml' -print0 | sort -z | xargs -0 -I{} sh -c 'echo "---"; cat "$1"' _ {} | validate
   fi
 
+  # From Lab 64, a lab has only the files that change. Add them to the files of the labs before it.
+  [ -d "$lab/helm" ] || continue
+  if [ -f "$lab/helm/book-review/Chart.yaml" ]; then rm -rf "$all"; mkdir "$all"; fi   # a full chart: start again
+  cp -R "$lab/helm/." "$all/"
+
+  if [ -d "$lab/helm/policies" ]; then
+    echo "== $lab/helm/policies"
+    helm lint --strict --quiet "$all/policies"
+    helm template policies "$all/policies" | validate
+  fi
+
   chart="$lab/helm/book-review"
   [ -d "$chart" ] || continue
+  if [ ! -f "$chart/Chart.yaml" ]; then
+    chart="$all/book-review"; lab="$(dirname "$all")"
+  fi
   if [ -f "$chart/Chart.lock" ]; then helm dependency build "$chart" >/dev/null; fi
   for values in "" "$lab"/helm/values.*.yaml; do
     [ -z "$values" ] || [ -f "$values" ] || continue

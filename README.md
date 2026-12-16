@@ -45,8 +45,12 @@ Replace the AWS account ID `123456789012` with your own wherever you see it.
 | [39](labs/39-secret-scanning) | Keep secrets out of Git | Tested on GitHub |
 | [48](labs/48-install-argocd) | Argo CD deploys the app | Tested on EKS 1.36 |
 | [49](labs/49-app-of-apps) | App of apps: one parent for everything | Tested on EKS 1.36 |
-| 61 to 64 | Metrics, dashboards, logs and traces | Coming |
-| 75 to 77 | Image scanning, policies and signing | Coming |
+| [61](labs/61-prometheus-grafana-alerts) | Prometheus, Grafana and your first alert | Tested on EKS 1.36 |
+| [62](labs/62-grafana-dashboard) | A dashboard that lives in Git | Tested on EKS 1.36 |
+| [63](labs/63-loki-logs) | Logs with Loki and Alloy | Tested on EKS 1.36 |
+| [64](labs/64-opentelemetry-tempo) | Traces with OpenTelemetry and Tempo | Tested on EKS 1.36 |
+| [75](labs/75-trivy-scanning) | Scan the chart and the images with Trivy | Tested on GitHub and EKS 1.36 |
+| [76](labs/76-network-policy-kyverno) | Kyverno policies and a closed network | Tested on EKS 1.36 |
 
 ## Found an outdated version or a bug?
 Please fix it and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) shows you how.
