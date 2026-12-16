@@ -15,7 +15,7 @@ aws iam create-role --role-name github-actions-cd \
 aws iam put-role-policy --role-name github-actions-cd --policy-name deploy \
   --policy-document file://iam/cd-permissions.json
 
-CD_ROLE=arn:aws:iam::$ACCOUNT_ID:role/github-actions-cd
+CD_ROLE=arn:aws:iam::${ACCOUNT_ID}:role/github-actions-cd
 aws eks create-access-entry --cluster-name book-review --principal-arn $CD_ROLE
 aws eks associate-access-policy --cluster-name book-review --principal-arn $CD_ROLE \
   --access-scope type=namespace,namespaces=book-review \

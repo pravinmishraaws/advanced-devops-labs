@@ -21,7 +21,7 @@ aws iam put-role-policy --role-name external-secrets-operator \
   --policy-name read-book-review-secrets --policy-document file://iam/eso-permissions.json
 aws eks create-pod-identity-association --cluster-name book-review \
   --namespace external-secrets --service-account external-secrets-sa \
-  --role-arn arn:aws:iam::$ACCOUNT_ID:role/external-secrets-operator
+  --role-arn arn:aws:iam::${ACCOUNT_ID}:role/external-secrets-operator
 
 # 3. The operator
 helm repo add external-secrets https://charts.external-secrets.io

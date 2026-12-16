@@ -18,7 +18,7 @@ aws iam put-role-policy --role-name loki --policy-name s3 \
   --policy-document file://iam/loki-permissions.json
 aws eks create-pod-identity-association --cluster-name book-review \
   --namespace monitoring --service-account loki \
-  --role-arn arn:aws:iam::$ACCOUNT_ID:role/loki
+  --role-arn arn:aws:iam::${ACCOUNT_ID}:role/loki
 
 helm repo add grafana-community https://grafana-community.github.io/helm-charts
 helm install loki grafana-community/loki --version 22.1.1 \

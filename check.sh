@@ -44,6 +44,18 @@ for lab in labs/*/finished; do
   done
 done
 
+for dir in assignments/*/solution/k8s; do
+  echo "== $dir"
+  find "$dir" -name '*.yaml' -print0 | sort -z | xargs -0 -I{} sh -c 'echo "---"; cat "$1"' _ {} | validate
+done
+echo "== CloudNotes"
+validate < assignments/12-deploy-to-eks/solution/cloudnotes.yaml
+for env in dev production; do
+  chart=assignments/21-helm-chart/solution/helm
+  helm lint --strict --quiet "$chart/cloudnotes" --values "$chart/values.$env.yaml" --set image.repository=test
+  helm template cloudnotes "$chart/cloudnotes" --values "$chart/values.$env.yaml" --set image.repository=test | validate
+done
+
 for apps in labs/*/finished/argocd/apps; do
   echo "== $apps"
   helm lint --strict --quiet "$apps"
@@ -57,6 +69,6 @@ diff <(tail -n +2 app/backend/db/schema.sql) \
 
 echo "== workflows"
 docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12 \
-  .github/workflows/*.yaml labs/*/finished/.github/workflows/*.yaml
+  .github/workflows/*.yaml labs/*/finished/.github/workflows/*.yaml assignments/*/solution/.github/workflows/*.yaml
 
 echo "All checks passed."

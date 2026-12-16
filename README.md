@@ -25,6 +25,7 @@ Replace the AWS account ID `123456789012` with your own wherever you see it.
 |---|---|
 | `app/` | The Book Review App: a Node.js API and a Next.js web UI |
 | `labs/` | One folder per lab: steps in brief and the finished files |
+| `assignments/` | CloudNotes, and the solutions of the assignments |
 | `setup/` | Tools and AWS costs |
 | `community/` | Projects shared by students |
 
@@ -52,6 +53,8 @@ Replace the AWS account ID `123456789012` with your own wherever you see it.
 | [75](labs/75-trivy-scanning) | Scan the chart and the images with Trivy | Tested on GitHub and EKS 1.36 |
 | [76](labs/76-network-policy-kyverno) | Kyverno policies and a closed network | Tested on EKS 1.36 |
 | [77](labs/77-sign-images) | Sign your images, and run only signed ones | Tested on GitHub and EKS 1.36 |
+
+Each section ends with an [assignment](assignments).
 
 ## Found an outdated version or a bug?
 Please fix it and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) shows you how.

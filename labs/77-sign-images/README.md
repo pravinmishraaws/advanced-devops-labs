@@ -35,7 +35,7 @@ aws iam attach-role-policy --role-name kyverno \
   --policy-arn arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly
 aws eks create-pod-identity-association --cluster-name book-review \
   --namespace kyverno --service-account kyverno-admission-controller \
-  --role-arn arn:aws:iam::$ACCOUNT_ID:role/kyverno
+  --role-arn arn:aws:iam::${ACCOUNT_ID}:role/kyverno
 kubectl rollout restart deployment/kyverno-admission-controller -n kyverno
 ```
 

@@ -51,3 +51,5 @@ kubectl exec visitor -n book-review -- \
 **You should see:** `200` before the rules, and `000` after them. The website still works.
 
 **Nothing is blocked?** Check that each `aws-node` pod shows `2/2`. Without the add-on setting, Kubernetes accepts the rules but nobody enforces them.
+
+**The website works, but there are no new traces?** Take the labels for `to:` from the selector of the Service. The VPC CNI opens the address of a Service only when your labels are in its selector.

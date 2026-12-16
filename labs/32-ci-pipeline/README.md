@@ -22,7 +22,7 @@ aws iam create-role --role-name github-actions-ci \
 aws iam put-role-policy --role-name github-actions-ci --policy-name push-images \
   --policy-document file://iam/ci-permissions.json
 
-gh secret set AWS_CI_ROLE_ARN --body arn:aws:iam::$ACCOUNT_ID:role/github-actions-ci
+gh secret set AWS_CI_ROLE_ARN --body arn:aws:iam::${ACCOUNT_ID}:role/github-actions-ci
 gh variable set ECR_REGISTRY --body $ACCOUNT_ID.dkr.ecr.eu-west-1.amazonaws.com
 ```
 
